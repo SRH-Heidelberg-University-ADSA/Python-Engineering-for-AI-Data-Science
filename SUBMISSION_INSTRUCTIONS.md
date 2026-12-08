@@ -139,12 +139,13 @@ cd your-repo-name
 Inside your cloned repository folder, create all 6 weekly folders at once. Run the following in your terminal:
 
 ```bash
-mkdir Week1-lab-take-home-assignment
-mkdir Week2-lab-take-home-assignment
-mkdir Week3-lab-take-home-assignment
-mkdir Week4-lab-take-home-assignment
-mkdir Week5-lab-take-home-assignment
-mkdir Week6-lab-take-home-assignment
+mkdir Week1-take-home-assignment
+mkdir Week2-take-home-assignment
+mkdir Week3-take-home-assignment
+mkdir Week4-take-home-assignment
+mkdir Week5-take-home-assignment
+mkdir Week6-take-home-assignment
+mkdir Week7-take-home-assignment
 ```
 
 > **GitHub does not track empty folders. Add a placeholder file to each so they appear in your repository**:
@@ -283,7 +284,7 @@ git push origin main
 Replace the contents of the `README.md` in **your submission repository** with the following:
 
 ```markdown
-# Python Foundations for Data Science: Lab Take-Home Assignments
+# Python Engineering for AI & Data Science: Take-Home Assignments
 
 **Student Name:** [Your Full Name]
 **Student ID:** [Your Student ID]
@@ -296,12 +297,13 @@ for the module *Python Foundations for Data Science*.
 
 | Folder | Contents |
 |--------|---------|
-| Week1-lab-take-home-assignment | Week 1 lab submission |
-| Week2-lab-take-home-assignment | Week 2 lab submission |
-| Week3-lab-take-home-assignment | Week 3 lab submission |
-| Week4-lab-take-home-assignment | Week 4 lab submission |
-| Week5-lab-take-home-assignment | Week 5 lab submission |
-| Week6-lab-take-home-assignment | Week 6 lab submission |
+| Week1-take-home-assignment | Week 1 submission |
+| Week2-take-home-assignment | Week 2 submission |
+| Week3-take-home-assignment | Week 3 submission |
+| Week4-take-home-assignment | Week 4 submission |
+| Week5-take-home-assignment | Week 5 submission |
+| Week6-take-home-assignment | Week 6 submission |
+| Week7-take-home-assignment | Week 7 submission |
 
 ---
 
@@ -314,12 +316,13 @@ for the module *Python Foundations for Data Science*.
 
 | Assignment | Deadline |
 |------------|----------|
-| Week 1 Lab Take-Home |TBD|
-| Week 2 Lab Take-Home |TBD|
-| Week 3 Lab Take-Home |TBD |
-| Week 4 Lab Take-Home |TBD |
-| Week 5 Lab Take-Home |TBD |
-| Week 6 Lab Take-Home |TBD|
+| Week 1 Take-Home Exercises |TBD|
+| Week 2 Take-Home Exercises |TBD|
+| Week 3 Take-Home Exercises |TBD |
+| Week 4 Take-Home Exercises |TBD |
+| Week 5 Take-Home Exercises |TBD |
+| Week 6 Take-Home Exercises |TBD|
+| Week 7 Take-Home Exercises |TBD|
 
 > The timestamp of your **last commit before the deadline** will be used as your submission time.
 
