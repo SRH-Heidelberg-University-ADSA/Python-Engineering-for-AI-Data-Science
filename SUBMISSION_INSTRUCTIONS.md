@@ -8,13 +8,13 @@
 
 ---
 
-## Before You Begin Read Carefully
+## Before You Begin, Read Carefully
 
 Each student must maintain their **own individual private GitHub repository** for submitting weekly lab take-home assignments. This repository is **yours alone**. Do not share it with other students or make it **public**.
 
-Dr. Ghadeer Mobasher will access your work by being added as a collaborator (see instructions below). 
+Dr Ghadeer Mobasher will access your work by being added as a collaborator (see instructions below). 
 
-> You may re-use the same private repository from the Python Foundations module. **However, you need to reorganise it by creating a new directory for this module**. Otherwise, please follow the instructions below.
+> You may reuse the same private repository from the Python Foundations module. **However, you need to reorganise it by creating a new directory for this module**. Otherwise, please follow the instructions below.
 
 ---
 
@@ -66,9 +66,9 @@ If you don't already have one, go to [github.com](https://github.com) and sign u
 
 1. Log in to GitHub and click the **`+`** icon in the top-right corner → **"New repository"**
 2. Fill in the details:
-   - **Repository name:** `[your-student-id]-python-ds-labs`
-     *(e.g., `s12345678-python-ds-labs`)*
-   - **Description:** `Lab take-home assignments for Python Foundations for Data Science`
+   - **Repository name:** `[your-student-id]-python-engineering-module`
+     *(e.g., `s12345678-python-engineering-module`)*
+   - **Description:** `Take-home assignments for Python Engineering for AI & Data Science`
    - **Visibility:** Select **Private**
    - **Initialise this repository with:** Tick **"Add a README file"**
 3. Click **"Create repository"**
