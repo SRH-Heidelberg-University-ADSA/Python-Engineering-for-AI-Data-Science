@@ -1,0 +1,21 @@
+# OpenAPI description of a web API. Swagger UI turns it into a web page.
+openapi: 3.0.3
+info:
+  title: Shop API
+  version: 1.0.0
+paths:
+  /products/{name}:
+    get:
+      summary: Get the price of one product
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+          example: book
+      responses:
+        "200":
+          description: The product and its price
+        "404":
+          description: Unknown product
