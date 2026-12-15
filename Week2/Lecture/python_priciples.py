@@ -40,22 +40,129 @@ result = fetch()
 from abc import ABC, abstractmethod
 
 
+# =============================================================================
+# S - Single Responsibility Principle
+# A class should have only one reason to change.
+# =============================================================================
+
+# BAD: class A handles two unrelated responsibilities
+class A:
+    def save_to_db(self): pass
+    def send_email(self): pass
+
+# GOOD: each class has one responsibility
+class A:
+    def save_to_db(self): pass
+
+class B:
+    def send_email(self): pass
+
+
+# =============================================================================
+# O - Open/Closed Principle
+# Open for extension, closed for modification.
+# =============================================================================
+
+# BAD: adding a new discount type requires editing class A
+class A:
+    def apply_discount(self, discount_type): pass  # grows with if/elif every time
+
+# GOOD: extend by adding a new class, never editing A
 class A(ABC):
-    def __init__(self, value):
-        self.value = value
-
     @abstractmethod
-    def my_a_func(self):
-        None
-
+    def apply_discount(self): pass
 
 class B(A):
-    def __init__(self, value=None):
-        self.value = value
+    def apply_discount(self): pass  # student discount
 
-    def my_a_func(self):
-        print("b is defining its func")
+class C(A):
+    def apply_discount(self): pass  # senior discount
 
 
-obj = B()
-obj.my_a_func()
+# =============================================================================
+# L - Liskov Substitution Principle
+# Subclasses must be usable in place of their parent without surprises.
+# =============================================================================
+
+# BAD: class B breaks the contract of class A
+class A:
+    def write(self): pass
+
+class B(A):
+    def write(self): raise NotImplementedError  # caller expected write() to work
+
+# GOOD: class B only inherits what it can fully honour
+class A(ABC):
+    @abstractmethod
+    def read(self): pass
+
+class B(A):
+    def read(self): pass   # read-write file
+    def write(self): pass
+
+class C(A):
+    def read(self): pass   # read-only file — never promised write()
+
+
+# =============================================================================
+# I - Interface Segregation Principle
+# Don't force classes to implement methods they don't need.
+# =============================================================================
+
+# BAD: class B is forced to implement eat() even though it doesn't need it
+class A(ABC):
+    @abstractmethod
+    def work(self): pass
+    @abstractmethod
+    def eat(self): pass
+
+class B(A):
+    def work(self): pass
+    def eat(self): raise NotImplementedError  # makes no sense for a robot
+
+# GOOD: split into focused interfaces; each class only takes what it needs
+class A(ABC):
+    @abstractmethod
+    def work(self): pass
+
+class B(ABC):
+    @abstractmethod
+    def eat(self): pass
+
+class C(A, B):
+    def work(self): pass   # human: works and eats
+    def eat(self): pass
+
+class D(A):
+    def work(self): pass   # robot: only works
+
+
+# =============================================================================
+# D - Dependency Inversion Principle
+# Depend on abstractions, not concrete implementations.
+# =============================================================================
+
+# BAD: class A is hard-coded to a concrete class B
+class B:
+    def fetch(self): pass  # MySQL only
+
+class A:
+    def __init__(self):
+        self.db = B()       # tightly coupled — swapping DB means editing A
+    def generate(self): pass
+
+# GOOD: class A depends on an abstraction; any implementation can be injected
+class A(ABC):
+    @abstractmethod
+    def fetch(self): pass
+
+class B(A):
+    def fetch(self): pass   # MySQL
+
+class C(A):
+    def fetch(self): pass   # Postgres
+
+class D:
+    def __init__(self, db: A):  # depends on abstraction, not a concrete class
+        self.db = db
+    def generate(self): pass
